@@ -34,7 +34,7 @@
   <div class="card">
     <ul>
       <li><strong>Your faith never leaves your phone,</strong> unless you put it in a backup file yourself. It is never sent to us, and it is not included in automatic cloud backups.</li>
-      <li><strong>Your location never leaves your phone.</strong> The app uses only your approximate location, to work out directions, times and the country for public holidays.</li>
+      <li><strong>Your location never leaves your phone.</strong> The app asks for your approximate location, to work out directions, times and the country for public holidays. On iPhone you may switch on precise location for slightly more exact times; it stays on the phone too.</li>
       <li><strong>No account.</strong> We do not ask for your name, email or any profile.</li>
       <li><strong>No ads, no trackers, no analytics.</strong> We do not run any server of our own, and we never sell data.</li>
       <li><strong>Purchases use an anonymous number.</strong> It tells the app whether you have Premium. It carries no name, no faith and no location. See “Purchases” below.</li>
@@ -52,7 +52,10 @@
   so that no such record exists.</p>
 
   <p><strong>Approximate location.</strong> With your permission, the app reads
-  your phone’s approximate location (it does not ask for precise location). It
+  your phone’s approximate location. On Android it does not ask for precise
+  location at all. On iPhone, Apple’s permission window opens with precise
+  location off, and you may switch it on there (or later in the phone’s Settings)
+  for slightly more exact times. It
   uses it on the phone to calculate the direction and the distance to the place
   you face, and to correct the compass for the difference between magnetic and
   true north. It also uses it to work out sunrise, noon, sunset and prayer times,
@@ -81,11 +84,13 @@
   copy inside the app, on your phone. The photo is never sent anywhere and is
   not included in the backup file. Removing it in Settings deletes the copy.</p>
 
-  <p><strong>Home-screen widgets.</strong> On Android, a widget (Premium) shows
-  the next time of the day and your direction on your home screen. What it shows
-  is stored on your phone only. By default it shows sunrise, noon and sunset and
+  <p><strong>Widgets and Apple Watch.</strong> A widget (Premium) shows the next
+  time of the day and your direction on your home screen, and on iPhone also on
+  the lock screen. On iPhone, the app also sends the day’s times to your own
+  paired Apple Watch, directly and with no server in between. What a widget or
+  the watch shows is stored on your phone and watch only. By default it shows sunrise, noon and sunset and
   names no prayer and no place. If you turn on “Show details in notifications”,
-  the widget names them too, and anyone who sees your screen can read it.</p>
+  the widget and the watch name them too, and anyone who sees your screen can read it.</p>
 
   <p><strong>Searching for a place.</strong> If you choose “A place I choose”
   and search for a city, the name you type is passed to your phone’s own place
@@ -107,9 +112,12 @@
   browser window when you tap its link.</p>
 
   <h2>Storage, backups and deletion</h2>
-  <p>Everything the app keeps is stored on your phone. On Android, automatic
-  backup to your Google account is turned off for this app, because such a backup
-  would copy your faith to a cloud account that the app cannot control.</p>
+  <p>Everything the app keeps is stored on your phone. Your faith and your other
+  choices are not included in the phone’s automatic cloud backup, on Android or
+  on iPhone, because such a backup would copy them to a cloud account that the app
+  cannot control. (On Android, the app’s automatic backup is turned off entirely.
+  On iPhone, the app keeps them in storage that is left out of the backup; your
+  own photo, if you chose one, and what is shown in widgets may be included.)</p>
   <p>You can save a backup file from Settings. You choose where to keep it. It
   holds your dates with their reminders, your highlight colour and your public
   holidays choice. Your faith, tradition, direction, chosen place and prayer
