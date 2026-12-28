@@ -1,0 +1,31 @@
+# Facing: Prayer Compass & Times
+
+> A prayer app for Christians and Bahá’ís, and for anyone who turns toward a place. It shows the direction, the times of prayer and the calendar of the chosen tradition. The faith a person chooses never leaves the phone.
+
+Facing is on Google Play for Android. The iPhone and Apple Watch version is on its way.
+
+## What it does
+
+- Compass to East or Jerusalem (Christians), to Bahjí near Acre (the Bahá’í Qiblih), or to any city the user searches for.
+- Times worked out on the phone from the sun: sunrise, solar noon, sunset; the windows of the Short, Medium and Long Bahá’í obligatory prayers; morning and evening prayer, and optionally the Angelus.
+- Calendars: Western Christian, Orthodox (revised calendar), Orthodox (old calendar), and Bahá’í (Badí’).
+- Reminders that by default do not say on the lock screen what they are for.
+- Ten languages: English, Spanish, Portuguese (Brazil and Portugal), French, Russian, Hindi, Persian, Filipino, Cebuano.
+
+## What it does not do
+
+- It has no Islamic prayer times or calendar.
+- It does not include the texts of prayers, and it does not count or score prayers.
+- It has no ads, no account and no analytics.
+- It is independent: it is not connected to a church or to a Bahá’í institution.
+
+## Free and Premium
+
+Free: compass, times, calendar, reminders, two personal dates. Premium (monthly, yearly or lifetime): camera compass, five places at once, pictures, widgets, unlimited dates. The price is shown in the app.
+
+## Pages
+
+- [Home, with questions and answers](https://facing-app.github.io/)
+- [Support](https://facing-app.github.io/support/)
+- [Privacy policy](https://facing-app.github.io/privacy/)
+- [Google Play](https://play.google.com/store/apps/details?id=com.tarazi.facing)
