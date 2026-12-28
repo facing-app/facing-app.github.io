@@ -84,7 +84,10 @@ const PICTURES = {"sunrise":"<defs><linearGradient id=\"sklsunrise\" x1=\"0\" y1
 
 /* The home page. Nothing chosen here is stored or sent; only the language is remembered. */
 const $ = (i) => document.getElementById(i);
-const say = (k, v = {}) => T[k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
+/* In Persian a number and its degree sign stay together, whatever word stands before them. */
+const say = (k, v = {}) => T[k].replace(/\{(\w+)\}/g, (_, n) => dig(v[n])).replace(/[۰-۹]+°/g, (m) => `\u2066${m}\u2069`);
+/* Feast and month names in the page's language; Persian digits; a date that opens a line starts with a capital. */
+const named = (s, orthodox) => (orthodox && T.names?.[`o:${s}`]) || T.names?.[s] || s, dig = (s) => (T.digits ? String(s).replace(/\d/g, (d) => T.digits[d]) : s), upper = (s) => s[0].toLocaleUpperCase() + s.slice(1);
 const place = (k, short) => T.places[k][short ? 1 : 0], town = (c) => T.cities[c.name] || c.name, num0 = (n) => Math.round(n).toLocaleString(T.locale);
 let city = CITIES[0], D = day(city), faith = 0;
 const press = (box, i) => [...box.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -97,7 +100,7 @@ function words() {
   $('marks').innerHTML = ['up', 'noon', 'down'].map((k) => { const [a, b] = pos(D[k]); return `<circle cx="${a}" cy="${b}" r="4"/>`; }).join('');
   const k = $('to').value, d = km(city, PLACES[k]);
   $('out').textContent = say(d ? 'out' : 'outEast', { place: place(k), deg: Math.round(bearing(city, PLACES[k])), km: num0(d) });
-  $('ltime').textContent = clock(D.up - 30); $('lday').textContent = new Intl.DateTimeFormat(T.locale, { timeZone: city.tz, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.now() + 864e5)); $('dawn').textContent = say('at', { time: clock(D.up - 30), city: town(city) });
+  $('ltime').textContent = dig(clock(D.up - 30)); $('lday').textContent = upper(new Intl.DateTimeFormat(T.locale, { timeZone: city.tz, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.now() + 864e5))); $('dawn').textContent = say('at', { time: clock(D.up - 30), city: town(city) });
 }
 let shown = 0;
 function frame() {
@@ -136,7 +139,7 @@ function dial() {
   let o = '';
   const sweep = now.south ? norm(now.dn - now.up) : norm(now.up - now.dn), A = now.south ? now.up : now.dn, B = now.south ? now.dn : now.up;
   o += `<path d="M${P(A - head, 474)}A474 474 0 ${sweep > 180 ? 1 : 0} 1 ${P(B - head, 474)}" fill="none" stroke="#F2A541" stroke-width="9" stroke-linecap="round"/>`;
-  for (let a = 0; a < 360; a += 5) { const b = a % 30 === 0, t = a - head; o += `<path d="M${P(t, 462)}L${P(t, b ? 440 : 450)}" stroke="${b ? '#F4F1FA' : '#6A5FA0'}" stroke-width="${b ? 4 : 2.5}"/>`; if (b) { const [x, y] = P(t, 419).split(' '); o += `<text x="${x}" y="${+y + 9}" text-anchor="middle" font-size="${a % 90 ? 19 : 32}" font-weight="600" fill="${a % 90 ? '#A59CCB' : '#F4F1FA'}">${a % 90 ? a : T.cardinals[a / 90]}</text>`; } }
+  for (let a = 0; a < 360; a += 5) { const b = a % 30 === 0, t = a - head; o += `<path d="M${P(t, 462)}L${P(t, b ? 440 : 450)}" stroke="${b ? '#F4F1FA' : '#6A5FA0'}" stroke-width="${b ? 4 : 2.5}"/>`; if (b) { const [x, y] = P(t, 419).split(' '); o += `<text x="${x}" y="${+y + 9}" text-anchor="middle" font-size="${a % 90 ? 19 : 32}" font-weight="600" fill="${a % 90 ? '#A59CCB' : '#F4F1FA'}">${a % 90 ? dig(a) : T.cardinals[a / 90]}</text>`; } }
   if (now.alt > -.8) { const [x, y] = P(now.az - head, 474).split(' '); o += `<circle cx="${x}" cy="${y}" r="15" fill="#F2A541" stroke="#171330" stroke-width="5"/>`; }
   $('rim').innerHTML = o; o = '';
   for (const k of [...KEYS.filter((x) => x !== active), active]) {
@@ -182,12 +185,12 @@ grab($('cam'), (e) => e.clientX / ($('cam').clientWidth / 62), 1);
 new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live) { loop(); if (!tour && e.intersectionRatio > .5) { tour = true; go(bearing(city, PLACES[active]), 2400); } } }, { threshold: [0, .55] }).observe($('turn'));
 
 /* ---- one day, four calendars ---- */
-const DAY = 864e5, part = (o) => { const f = new Intl.DateTimeFormat(T.locale, { ...o, timeZone: 'UTC', calendar: 'gregory' }); return (x) => f.format(x); }, longDay = part({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), monthYear = part({ month: 'long', year: 'numeric' }), boxes = [...document.querySelectorAll('.four > div')];
+const DAY = 864e5, part = (o) => { const f = new Intl.DateTimeFormat(T.locale, { ...o, timeZone: 'UTC', calendar: 'gregory' }); return (x) => upper(f.format(x).replace(' г.', '\u00a0г.')); }, longDay = part({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), monthYear = part({ month: 'long', year: 'numeric' }), boxes = [...document.querySelectorAll('.four > div')];
 const t = new Date(), day0 = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()), num = (s) => Date.parse(`${s}T00:00Z`);
 function calendars() {
   const at = day0 + $('dd').value * DAY; $('dl').textContent = longDay(at); $('dd').setAttribute('aria-valuetext', longDay(at));
   const m = DATES.months.filter((q) => num(q[0]) <= at).pop(), civil = (x) => [new Date(x).getUTCDate(), monthYear(x)];
-  [civil(at), civil(at), civil(at - 13 * DAY), [(at - num(m[0])) / DAY + 1, say('badi', { month: m[1], year: m[2] })]].forEach(([big, mon], i) => { const q = boxes[i], next = DATES[['western', 'revised', 'old', 'bahai'][i]].find((f) => num(f[0]) >= at), left = (num(next[0]) - at) / DAY; q.querySelector('.big').textContent = big; q.querySelector('.mon').textContent = mon; q.querySelector('.next').innerHTML = `<b>${next[1]}</b>${left === 0 ? T.thisDay : left === 1 ? T.inOne : say('inMany', { n: left })}`; });
+  [civil(at), civil(at), civil(at - 13 * DAY), [(at - num(m[0])) / DAY + 1, say('badi', { month: named(m[1]), year: m[2] })]].forEach(([big, mon], i) => { const q = boxes[i], next = DATES[['western', 'revised', 'old', 'bahai'][i]].find((f) => num(f[0]) >= at), left = (num(next[0]) - at) / DAY; q.querySelector('.big').textContent = dig(big); q.querySelector('.mon').textContent = mon; q.querySelector('.next').innerHTML = `<b>${named(next[1], i === 1 || i === 2)}</b>${left === 0 ? T.thisDay : left === 1 ? T.inOne : say('inMany', { n: left })}`; });
 }
 $('dd').oninput = calendars; $('now').onclick = () => { $('dd').value = 0; calendars(); };
 
